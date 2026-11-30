@@ -42,6 +42,7 @@
                     <h:outputText value="Número de habitaciones" />
                 </f:facet>
                 <h:inputText value="#{reservasBean.cantidadesSolicitadas[hab.habitacion.idHabitacion]}" 
+                             converter="jakarta.faces.Integer"
                              converterMessage="Debes introducir un número entero válido." />
             </h:column>
         </h:dataTable>

@@ -50,7 +50,7 @@ public class Hotel implements Serializable {
     private List<Habitacion> habitaciones;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @JoinColumn(name = "Hotel_FK", nullable = false)
+    @JoinColumn(name = "Hotel_FK")
     private List<Reserva> reservas;
 
     public Hotel () {}

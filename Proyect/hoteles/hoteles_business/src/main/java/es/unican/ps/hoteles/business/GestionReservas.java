@@ -137,7 +137,8 @@ public class GestionReservas implements IReservasPersonalLocal, IReservasPersona
         
         hotel.getReservas().add(reserva);
         hotelDAO.modificaHotel(hotel);
-        return reservaDAO.creaReserva(reserva);
+        Hotel hotelActualizado = hotelDAO.hotel(idHotel);
+        return hotelActualizado.getReservas().get(hotelActualizado.getReservas().size() - 1);
     }
 
     /**
