@@ -22,30 +22,13 @@
 		<url-pattern>*.xhtml</url-pattern>
 	</servlet-mapping>
 
-
-	<!-- Configuracion seguridad -->
-	<!-- Se restringe el acceso a la página de usuario registrado -->
 	<security-constraint>
 		<web-resource-collection>
-			<web-resource-name>VE</web-resource-name>
-			<url-pattern>/usuarios/*</url-pattern>
+			<web-resource-name>GestionarHoteles</web-resource-name>
+			<url-pattern>/gerente/*</url-pattern>
 		</web-resource-collection>
 		<auth-constraint>
-			<role-name>VE_USER</role-name>
-		</auth-constraint>
-		<user-data-constraint>
-			<transport-guarantee>CONFIDENTIAL</transport-guarantee>
-		</user-data-constraint>
-	</security-constraint>
-	
-	<!--  Restricción a las páginas de gestión -->
-		<security-constraint>
-		<web-resource-collection>
-			<web-resource-name>VE</web-resource-name>
-			<url-pattern>/admin/*</url-pattern>
-		</web-resource-collection>
-		<auth-constraint>
-			<role-name>VE_ADMIN</role-name>
+			<role-name>HOTELES_GERENTE</role-name>
 		</auth-constraint>
 		<user-data-constraint>
 			<transport-guarantee>CONFIDENTIAL</transport-guarantee>
@@ -53,19 +36,12 @@
 	</security-constraint>
 
 	<security-role>
-		<role-name>VE_USER</role-name>
-	</security-role>
-	<security-role>
-		<role-name>VE_ADMIN</role-name>
+		<role-name>HOTELES_GERENTE</role-name>
 	</security-role>
 
 	<login-config>
-		<auth-method>FORM</auth-method>
+		<auth-method>BASIC</auth-method>
 		<realm-name>file</realm-name>
-		<form-login-config>
-			<form-login-page>/login.xhtml</form-login-page>
-			<form-error-page>/error.xhtml</form-error-page>
-		</form-login-config>
 	</login-config>
 
 </web-app>

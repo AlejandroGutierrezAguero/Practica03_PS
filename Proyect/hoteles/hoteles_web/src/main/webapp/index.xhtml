@@ -15,14 +15,14 @@
     <h:form>
         <h:panelGrid columns="2">
             <h:outputLabel value="Nombre del Hotel" />
-            <h:inputText value="#{reservasBean.nombreHotel}" />
+            <h:inputText value="#{busquedaHotelesBean.nombreHotel}" />
 
             <h:outputLabel value="Localidad" />
-            <h:inputText value="#{reservasBean.localidad}" />
+            <h:inputText value="#{busquedaHotelesBean.localidad}" />
         </h:panelGrid>
 
-        <h:commandButton value="Buscar" action="#{reservasBean.doBuscarHotel}" />
-        <h:button value="Gestionar Hoteles" outcome="gestionarHoteles.xhtml" />
+        <h:commandButton value="Buscar" action="#{busquedaHotelesBean.doBuscarHotel}" />
+        <h:button value="Gestionar Hoteles" outcome="/gerente/gestionarHoteles.xhtml" />
 
         <h:messages style="color:red" showDetail="true" showSummary="false" />
     </h:form>
