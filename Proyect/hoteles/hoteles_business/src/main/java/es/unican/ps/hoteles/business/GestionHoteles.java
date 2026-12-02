@@ -15,10 +15,13 @@ import es.unican.ps.hoteles.common.entities.Habitacion;
 import es.unican.ps.hoteles.common.entities.Hotel;
 import es.unican.ps.hoteles.common.entities.Reserva;
 import es.unican.ps.hoteles.common.exceptions.DataAccessException;
+import jakarta.annotation.security.DeclareRoles;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 
 @Stateless
+@DeclareRoles("HOTELES_GERENTE")
 public class GestionHoteles implements IBusquedaHotelesLocal, IBusquedaHotelesRemota, IGestionHotelesLocal, IGestionHotelesRemota {
 
     @EJB
@@ -45,6 +48,7 @@ public class GestionHoteles implements IBusquedaHotelesLocal, IBusquedaHotelesRe
         return result;
     }
 
+    @RolesAllowed("HOTELES_GERENTE")
     @Override
     public List<Reserva> consultarReservasHotel(int idHotel) throws DataAccessException {
         Hotel hotel = hotelDAO.hotel(idHotel);
@@ -56,6 +60,7 @@ public class GestionHoteles implements IBusquedaHotelesLocal, IBusquedaHotelesRe
         return reservas;
     }
 
+    @RolesAllowed("HOTELES_GERENTE")
     @Override
     public List<Habitacion> modificarHabitaciones(int idHotel, List<Habitacion> habitaciones) throws DataAccessException {
         Hotel hotel = hotelDAO.hotel(idHotel);
@@ -75,6 +80,7 @@ public class GestionHoteles implements IBusquedaHotelesLocal, IBusquedaHotelesRe
         return habitacionesModificadas;
     }
 
+    @RolesAllowed("HOTELES_GERENTE")
     @Override
     public Habitacion anhadirTipoDeHabitacionEnHotel(int idHotel, Habitacion habitacion) throws DataAccessException {
         Hotel hotel = hotelDAO.hotel(idHotel);
@@ -86,6 +92,7 @@ public class GestionHoteles implements IBusquedaHotelesLocal, IBusquedaHotelesRe
         return habitacion;
     }
 
+    @RolesAllowed("HOTELES_GERENTE")
     @Override
     public Habitacion eliminarTipoDeHabitacionEnHotel(int idHotel, int idHabitacion) throws DataAccessException {
         Hotel hotel = hotelDAO.hotel(idHotel);
